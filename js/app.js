@@ -1,8 +1,7 @@
-// Referencias comunes
 const themeToggleBtn = document.getElementById('theme-toggle');
 const htmlElement = document.documentElement;
 
-// 1. Lógica del Modo Oscuro (Funciona en todas las páginas)
+// Modo Oscuro
 if (themeToggleBtn) {
     themeToggleBtn.addEventListener('click', () => {
         const currentTheme = htmlElement.getAttribute('data-bs-theme');
@@ -19,7 +18,7 @@ if (themeToggleBtn) {
     });
 }
 
-// 2. Lógica solo para la página de LOGIN
+// Login
 const loginForm = document.getElementById('loginForm');
 if (loginForm) {
     loginForm.addEventListener('submit', (event) => {
@@ -35,23 +34,18 @@ if (loginForm) {
     });
 }
 
-// 3. Lógica solo para la página de NUEVO REPORTE
+// Nuevo resporte
 const reportForm = document.getElementById('reportForm');
 if (reportForm) {
-    reportForm.addEventListener('submit', (event) => {
-        // Prevenir el envío automático para validar primero
+    reportForm.addEventListener('submit', (event) => {        
         event.preventDefault(); 
         event.stopPropagation();
 
-        if (reportForm.checkValidity()) {
-            // Si todo está correcto, mostramos alerta y redirigimos
-            alert("✅ ¡Reporte guardado exitosamente!\n\nSerás redirigido a tus reportes.");
+        if (reportForm.checkValidity()) {            
+            alert("¡Reporte guardado exitosamente!\n\nSerás redirigido a tus reportes.");
             window.location.href = 'dashboard.html';
-        } else {
-            // Si falta algo, Bootstrap muestra los errores rojos
-            reportForm.classList.add('was-validated');
-            
-            // Lógica de accesibilidad: Poner foco en el primer error
+        } else {            
+            reportForm.classList.add('was-validated');            
             const firstInvalid = reportForm.querySelector(':invalid');
             if (firstInvalid) {
                 firstInvalid.focus();
